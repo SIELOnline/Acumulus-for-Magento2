@@ -14,8 +14,6 @@ use Siel\Acumulus\Tests\Magento\TestCase;
 
 /**
  * SourceTest tests the Magento Source class.
- *
- * @todo: Change annotations to attributes once PHPUnit 10 is used.
  */
 class SourceTest extends TestCase
 {
@@ -29,9 +27,8 @@ class SourceTest extends TestCase
 
     /**
      * Tests basic methods from Source (type and id related).
-     *
-     * @dataProvider getSourceBasicDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getSourceBasicDataProvider')]
     public function testSourceBasic(
         string $sourceType,
         int $sourceId
@@ -88,9 +85,8 @@ class SourceTest extends TestCase
 
     /**
      * Tests getter methods from Source.
-     *
-     * @dataProvider getSourceGettersDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getSourceGettersDataProvider')]
     public function testSourceGetters(
         string $sourceType,
         int $sourceId,
@@ -125,9 +121,8 @@ class SourceTest extends TestCase
 
     /**
      * Tests getter methods from Source related to Credit notes.
-     *
-     * @dataProvider getCreditNoteDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getCreditNoteDataProvider')]
     public function testSourceCreditNote(string $sourceType, int $sourceId, int $count, ?int $id): void
     {
         $source = self::getContainer()->createSource($sourceType, $sourceId);
@@ -158,9 +153,8 @@ class SourceTest extends TestCase
 
     /**
      * Tests getter methods from Source related to (attached) invoices.
-     *
-     * @dataProvider getInvoiceDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getInvoiceDataProvider')]
     public function testSourceInvoice(string $sourceType, int $sourceId, ?int $id, ?string $reference, ?DateTimeInterface $date): void
     {
         $source = self::getContainer()->createSource($sourceType, $sourceId);

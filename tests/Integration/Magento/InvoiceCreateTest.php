@@ -16,7 +16,6 @@ use function dirname;
 /**
  * InvoiceCreateTest tests the process of creating an {@see Invoice}.
  *
- * @todo: Change annotations to attributes once PHPUnit 10 is used.
  * @todo: add tests:
  *   - with a manual line.
  *   - with a discounted shipping: order and (partial) refund.
@@ -42,9 +41,9 @@ class InvoiceCreateTest extends TestCase
      * Tests the Creation process, i.e. collecting and completing an
      * {@see \Siel\Acumulus\Data\Invoice}.
      *
-     * @dataProvider InvoiceDataProvider
      * @throws \JsonException
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('InvoiceDataProvider')]
     public function testCreate(string $type, int $id, array $excludeFields = []): void
     {
         $this->_testCreate($type, $id, $excludeFields);

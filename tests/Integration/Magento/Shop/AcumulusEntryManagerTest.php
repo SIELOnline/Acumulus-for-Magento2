@@ -15,8 +15,6 @@ use Siel\Acumulus\Tests\Magento\TestCase;
 
 /**
  * AcumulusEntryTest tests the CRUD actions on the acumulus entries storage in Joomla.
- *
- * @todo: Change annotations to attributes once PHPUnit 10 is used.
  */
 class AcumulusEntryManagerTest extends TestCase
 {
@@ -54,9 +52,9 @@ class AcumulusEntryManagerTest extends TestCase
     /**
      * Tests creating an acumulus entry and the getByInvoiceSource() method.
      *
-     * @depends testDeleteForTestSource
      * @throws \Exception
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testDeleteForTestSource')]
     public function testCreate(Source $source): Source
     {
         $acumulusEntryManager = $this->getAcumulusEntryManager();
@@ -81,9 +79,9 @@ class AcumulusEntryManagerTest extends TestCase
     /**
      * Tests updating an acumulus entry and the getByEntryId() method.
      *
-     * @depends testCreate
      * @throws \Exception
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testCreate')]
     public function testUpdate(Source $source): Source
     {
         $acumulusEntryManager = $this->getAcumulusEntryManager();
@@ -114,9 +112,8 @@ class AcumulusEntryManagerTest extends TestCase
 
     /**
      * Tests deleting an acumulus entry.
-     *
-     * @depends testCreate
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testCreate')]
     public function testDelete(): void
     {
         $acumulusEntryManager = $this->getAcumulusEntryManager();
