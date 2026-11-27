@@ -145,7 +145,7 @@ class SourceTest extends TestCase
     public static function getInvoiceDataProvider(): array
     {
         return [
-            [Source::Order, 6, 5, '000000005', (new DateTimeImmutable('2022-12-01'))->setTime(0, 0, 0)],
+            [Source::Order, 6, 5, '000000005', (new DateTimeImmutable('2023-02-07'))->setTime(0, 0, 0)],
             [Source::Order, 5, null, null, null],
             [Source::CreditNote, 3, 3, 'CM000000003', (new DateTimeImmutable('2022-12-01'))->setTime(0, 0, 0)],
         ];

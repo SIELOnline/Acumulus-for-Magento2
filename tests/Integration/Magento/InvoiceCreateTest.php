@@ -8,10 +8,9 @@ declare(strict_types=1);
 
 namespace Siel\Acumulus\Tests\Integration\Magento;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Siel\Acumulus\Invoice\Source;
 use Siel\Acumulus\Tests\Magento\TestCase;
-
-use function dirname;
 
 /**
  * InvoiceCreateTest tests the process of creating an {@see Invoice}.
@@ -43,7 +42,7 @@ class InvoiceCreateTest extends TestCase
      *
      * @throws \JsonException
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('InvoiceDataProvider')]
+    #[DataProvider('InvoiceDataProvider')]
     public function testCreate(string $type, int $id, array $excludeFields = []): void
     {
         $this->_testCreate($type, $id, $excludeFields);
