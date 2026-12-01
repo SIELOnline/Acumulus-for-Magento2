@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Siel\AcumulusMa2\Controller\Adminhtml\Order;
 
+use Magento\Backend\App\Action\Context;
 use Magento\Backend\App\Action;
 use Magento\Framework\Controller\Result\Raw;
 use Magento\Framework\Controller\Result\RawFactory;
@@ -19,7 +20,6 @@ use Throwable;
  */
 class Status extends AbstractAcumulus
 {
-    protected ViewLayoutFactory $layoutFactory;
     protected RawFactory $resultRawFactory;
 
     /**
@@ -29,12 +29,11 @@ class Status extends AbstractAcumulus
      * @param \Siel\AcumulusMa2\Helper\Data $helper
      */
     public function __construct(
-        Action\Context $context,
+        Context $context,
         RawFactory $resultRawFactory,
-        ViewLayoutFactory $layoutFactory,
+        protected ViewLayoutFactory $layoutFactory,
         Data $helper
     ) {
-        $this->layoutFactory = $layoutFactory;
         $this->resultRawFactory = $resultRawFactory;
         parent::__construct($context, $helper);
     }

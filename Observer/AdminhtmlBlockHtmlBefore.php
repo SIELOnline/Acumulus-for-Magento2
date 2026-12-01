@@ -19,11 +19,8 @@ use Siel\AcumulusMa2\Helper\Data;
  */
 class AdminhtmlBlockHtmlBefore implements ObserverInterface
 {
-    private Data $helper;
-
-    public function __construct(Data $helper)
+    public function __construct(private readonly Data $helper)
     {
-        $this->helper = $helper;
     }
 
     public function execute(Observer $observer): void

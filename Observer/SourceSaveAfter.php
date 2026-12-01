@@ -18,16 +18,13 @@ use Throwable;
  */
 class SourceSaveAfter implements ObserverInterface
 {
-    private Data $helper;
-
     /**
      * SalesOrderSaveAfter constructor.
      *
      * @param Data $helper
      */
-    public function __construct(Data $helper)
+    public function __construct(private readonly Data $helper)
     {
-        $this->helper = $helper;
     }
 
     /**

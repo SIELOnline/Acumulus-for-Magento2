@@ -23,9 +23,7 @@ class Data extends AbstractHelper
      */
     private function init(): void
     {
-        if (static::$acumulusContainer === null) {
-            static::$acumulusContainer = new Container('Magento', Registry::getInstance()->getLocale());
-        }
+        static::$acumulusContainer ??= new Container('Magento', Registry::getInstance()->getLocale());
     }
 
     /**

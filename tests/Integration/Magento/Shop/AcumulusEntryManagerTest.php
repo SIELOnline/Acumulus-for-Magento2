@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Siel\Acumulus\Tests\Integration\Magento\Shop;
 
+use PHPUnit\Framework\Attributes\Depends;
 use DateTimeImmutable;
 use DateTimeZone;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
@@ -54,7 +55,7 @@ class AcumulusEntryManagerTest extends TestCase
      *
      * @throws \Exception
      */
-    #[\PHPUnit\Framework\Attributes\Depends('testDeleteForTestSource')]
+    #[Depends('testDeleteForTestSource')]
     public function testCreate(Source $source): Source
     {
         $acumulusEntryManager = $this->getAcumulusEntryManager();
@@ -81,7 +82,7 @@ class AcumulusEntryManagerTest extends TestCase
      *
      * @throws \Exception
      */
-    #[\PHPUnit\Framework\Attributes\Depends('testCreate')]
+    #[Depends('testCreate')]
     public function testUpdate(Source $source): Source
     {
         $acumulusEntryManager = $this->getAcumulusEntryManager();
@@ -113,7 +114,7 @@ class AcumulusEntryManagerTest extends TestCase
     /**
      * Tests deleting an acumulus entry.
      */
-    #[\PHPUnit\Framework\Attributes\Depends('testCreate')]
+    #[Depends('testCreate')]
     public function testDelete(): void
     {
         $acumulusEntryManager = $this->getAcumulusEntryManager();

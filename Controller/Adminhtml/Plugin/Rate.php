@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Siel\AcumulusMa2\Controller\Adminhtml\Plugin;
 
+use Magento\Backend\App\Action\Context;
 use Magento\Backend\App\Action;
 use Magento\Framework\Controller\Result\Raw;
 use Magento\Framework\Controller\Result\RawFactory;
@@ -17,7 +18,6 @@ use Siel\AcumulusMa2\Block\Adminhtml\Plugin\Rate as RateBlock;
  */
 class Rate extends AbstractAcumulus
 {
-    protected ViewLayoutFactory $layoutFactory;
     protected RawFactory $resultRawFactory;
 
     /**
@@ -27,12 +27,11 @@ class Rate extends AbstractAcumulus
      * @param \Siel\AcumulusMa2\Helper\Data $helper
      */
     public function __construct(
-        Action\Context $context,
+        Context $context,
         RawFactory $resultRawFactory,
-        ViewLayoutFactory $layoutFactory,
+        protected ViewLayoutFactory $layoutFactory,
         Data $helper
     ) {
-        $this->layoutFactory = $layoutFactory;
         $this->resultRawFactory = $resultRawFactory;
         parent::__construct($context, $helper);
     }

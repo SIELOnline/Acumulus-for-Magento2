@@ -19,14 +19,11 @@ use Siel\AcumulusMa2\Helper\Data;
  */
 class Acumulus641Patch implements DataPatchInterface
 {
-    private ModuleDataSetupInterface $moduleDataSetup;
-
     /**
      * @param \Magento\Framework\Setup\ModuleDataSetupInterface $moduleDataSetup
      */
-    public function __construct(ModuleDataSetupInterface $moduleDataSetup)
+    public function __construct(private readonly ModuleDataSetupInterface $moduleDataSetup)
     {
-        $this->moduleDataSetup = $moduleDataSetup;
     }
 
     /**

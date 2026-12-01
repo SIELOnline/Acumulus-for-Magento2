@@ -45,9 +45,7 @@ trait HelperTrait
      */
     public function getAcumulusForm(): Form
     {
-        if ($this->acumulusForm === null) {
-            $this->acumulusForm = $this->getAcumulusContainer()->getForm($this->getFormType());
-        }
+        $this->acumulusForm ??= $this->getAcumulusContainer()->getForm($this->getFormType());
         return $this->acumulusForm;
     }
 

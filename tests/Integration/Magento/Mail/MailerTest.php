@@ -6,8 +6,6 @@ namespace Siel\Acumulus\Tests\Integration\Magento\Mail;
 
 use Siel\Acumulus\Tests\Magento\TestCase;
 
-use function get_class;
-
 /**
  * MailerTest tests whether the mailer class mails messages to the mail server.
  *

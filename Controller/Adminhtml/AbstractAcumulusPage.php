@@ -22,9 +22,6 @@ use Throwable;
  */
 abstract class AbstractAcumulusPage extends AbstractAcumulus
 {
-    protected ViewLayoutFactory $layoutFactory;
-    private PageFactory $resultPageFactory;
-
     /**
      * AbstractAcumulusPage constructor.
      *
@@ -35,12 +32,10 @@ abstract class AbstractAcumulusPage extends AbstractAcumulus
      */
     public function __construct(
         Context $context,
-        ViewLayoutFactory $layoutFactory,
-        PageFactory $resultPageFactory,
+        protected ViewLayoutFactory $layoutFactory,
+        private readonly PageFactory $resultPageFactory,
         Data $helper
     ) {
-        $this->layoutFactory = $layoutFactory;
-        $this->resultPageFactory = $resultPageFactory;
         parent::__construct($context, $helper);
     }
 

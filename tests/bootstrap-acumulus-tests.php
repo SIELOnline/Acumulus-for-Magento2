@@ -10,6 +10,7 @@
 
 declare(strict_types=1);
 
+use Magento\Framework\App\ErrorHandler;
 use Magento\Framework\Console\Cli;
 
 if (!defined('MAGENTO_ROOT')) {
@@ -24,7 +25,7 @@ $acumulusTestDir = "$magentoRoot/vendor/siel/acumulus-ma2/tests";
 require "$magentoRoot/app/bootstrap.php";
 
 // Edited: Try-catch statement removed.
-$handler = new \Magento\Framework\App\ErrorHandler();
-set_error_handler([$handler, 'handler']);
+$handler = new ErrorHandler();
+set_error_handler($handler->handler(...));
 $application = new Cli('Magento CLI');
 // Edited: Do NOT run the application, phpunit will now start running the tests.

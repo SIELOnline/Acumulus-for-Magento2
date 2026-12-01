@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Siel\AcumulusMa2\Observer;
 
+use Fooman\Totals\Model\OrderTotal;
+use Fooman\Totals\Model\CreditmemoTotal;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\ObjectManager;
 use Magento\Framework\Event\Observer;
@@ -37,15 +39,8 @@ use function array_key_exists;
  */
 class AcumulusInvoiceCollectAfter implements ObserverInterface
 {
-    protected ScopeConfigInterface $scopeConfig;
-    protected Calculation $taxCalculation;
-    private Data $helper;
-
-    public function __construct(ScopeConfigInterface $scopeConfig, Calculation $taxCalculation, Data $helper)
+    public function __construct(protected ScopeConfigInterface $scopeConfig, protected Calculation $taxCalculation, private readonly Data $helper)
     {
-        $this->scopeConfig = $scopeConfig;
-        $this->taxCalculation = $taxCalculation;
-        $this->helper = $helper;
     }
 
     /**
@@ -216,11 +211,11 @@ class AcumulusInvoiceCollectAfter implements ObserverInterface
         /** @var \Fooman\Totals\Model\OrderTotal $invoiceTotal */
         if ($invoiceSource->getType() === Source::Order) {
             /** @noinspection PhpFullyQualifiedNameUsageInspection */
-            $invoiceTotal = ObjectManager::getInstance()->create(\Fooman\Totals\Model\OrderTotal::class);
+            $invoiceTotal = ObjectManager::getInstance()->create(OrderTotal::class);
             $field = 'order_id';
         } else { //if ($invoiceSource->getType() === Source::CreditNote)
             /** @noinspection PhpFullyQualifiedNameUsageInspection */
-            $invoiceTotal = ObjectManager::getInstance()->create(\Fooman\Totals\Model\CreditmemoTotal::class);
+            $invoiceTotal = ObjectManager::getInstance()->create(CreditmemoTotal::class);
             $field = 'creditmemo_id';
         }
         $invoiceTotal->getResource()->load($invoiceTotal, $invoiceSource->getId(), $field);

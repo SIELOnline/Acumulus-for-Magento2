@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Siel\Acumulus\Tests\Unit\Magento\Invoice;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Magento\Sales\Model\Order;
@@ -28,7 +29,7 @@ class SourceTest extends TestCase
     /**
      * Tests basic methods from Source (type and id related).
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('getSourceBasicDataProvider')]
+    #[DataProvider('getSourceBasicDataProvider')]
     public function testSourceBasic(
         string $sourceType,
         int $sourceId
@@ -86,7 +87,7 @@ class SourceTest extends TestCase
     /**
      * Tests getter methods from Source.
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('getSourceGettersDataProvider')]
+    #[DataProvider('getSourceGettersDataProvider')]
     public function testSourceGetters(
         string $sourceType,
         int $sourceId,
@@ -122,7 +123,7 @@ class SourceTest extends TestCase
     /**
      * Tests getter methods from Source related to Credit notes.
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('getCreditNoteDataProvider')]
+    #[DataProvider('getCreditNoteDataProvider')]
     public function testSourceCreditNote(string $sourceType, int $sourceId, int $count, ?int $id): void
     {
         $source = self::getContainer()->createSource($sourceType, $sourceId);
@@ -154,7 +155,7 @@ class SourceTest extends TestCase
     /**
      * Tests getter methods from Source related to (attached) invoices.
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('getInvoiceDataProvider')]
+    #[DataProvider('getInvoiceDataProvider')]
     public function testSourceInvoice(string $sourceType, int $sourceId, ?int $id, ?string $reference, ?DateTimeInterface $date): void
     {
         $source = self::getContainer()->createSource($sourceType, $sourceId);
