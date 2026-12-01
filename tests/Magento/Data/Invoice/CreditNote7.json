@@ -138,6 +138,7 @@
             "meta-shop-invoice-date": "2023-09-21",
             "meta-currency": "{'currency':'EUR','rate':1.0,'doConvert':false}",
             "meta-totals": "{'amountEx':-51.9,'amountInc':-62.29,'amountVat':-10.39,'calculated':['amountEx']}",
+            "meta-shop-order-id": 10,
             "meta-product-prices-include-vat": true,
             "meta-add-emailaspdf-section": false,
             "meta-lines-amount": -56.075,
