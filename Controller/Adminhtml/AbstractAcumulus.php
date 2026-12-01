@@ -21,12 +21,6 @@ abstract class AbstractAcumulus extends Action
 {
     use HelperTrait;
 
-    /**
-     * Constructor
-     *
-     * @param \Magento\Backend\App\Action\Context $context
-     * @param \Siel\AcumulusMa2\Helper\Data $helper
-     */
     public function __construct(Context $context, Data $helper)
     {
         $this->helper = $helper;
@@ -37,9 +31,7 @@ abstract class AbstractAcumulus extends Action
     /**
      * Checks if a user has permissions to visit the related pages.
      *
-     * @return bool
-     *
-     * @noinspection PhpMissingParentCallCommonInspection The base implementation is not needed
+     * @noinspection PhpMissingParentCallCommonInspection The base implementation is not needed.
      */
     protected function _isAllowed(): bool
     {

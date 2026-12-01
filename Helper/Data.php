@@ -44,9 +44,6 @@ class Data extends AbstractHelper
 
     /**
      * Returns the container object central to this extension.
-     *
-     * @return \Siel\Acumulus\Helpers\Container
-     *   The Acumulus container.
      */
     public function getAcumulusContainer(): Container
     {

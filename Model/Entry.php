@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Siel\AcumulusMa2\Model;
 
 use Magento\Framework\Model\AbstractModel;
+use Siel\AcumulusMa2\Model\ResourceModel\Entry as EntryResourceModel;
 
 /**
  * Acumulus entry model.
@@ -27,8 +28,6 @@ class Entry extends AbstractModel
     /**
      * Initialize Acumulus Entry Model
      *
-     * @return void
-     *
      * @noinspection MagicMethodsValidityInspection _construct is the Magento way to
      *   have your own constructor.
      *
@@ -36,7 +35,6 @@ class Entry extends AbstractModel
      */
     protected function _construct(): void
     {
-        /** @noinspection PhpUnnecessaryFullyQualifiedNameInspection */
-        $this->_init(\Siel\AcumulusMa2\Model\ResourceModel\Entry::class);
+        $this->_init(EntryResourceModel::class);
     }
 }

@@ -1,8 +1,5 @@
 <?php
 /**
- * @noinspection PhpDeprecationInspection
- *    \Magento\Backend\Block\Widget\Form\Generic has been deprecated in favour
- *    of UI component implementation.
  * @todo: switch to UI component implementation.
  */
 
@@ -53,7 +50,7 @@ abstract class AbstractAcumulusPage extends Generic
      *
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    protected function _prepareForm(): AbstractAcumulusPage
+    protected function _prepareForm(): static
     {
         $form = $this->_formFactory->create(
             ['data' => ['id' => 'edit_form', 'action' => $this->getData('action'), 'method' => 'post']]
@@ -75,7 +72,7 @@ abstract class AbstractAcumulusPage extends Generic
      *
      * @return $this
      */
-    protected function _initFormValues(): AbstractAcumulusPage
+    protected function _initFormValues(): static
     {
         $this->getForm()->addValues($this->getAcumulusForm()->getFormValues());
         return parent::_initFormValues();

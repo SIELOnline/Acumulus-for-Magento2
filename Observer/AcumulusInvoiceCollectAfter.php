@@ -1,4 +1,9 @@
 <?php
+/**
+ * @noinspection PhpUndefinedNamespaceInspection Fooman namespace is no longer here.
+ * @noinspection PhpUndefinedClassInspection Fooman classes are no longer here.
+ *   But users might still have installed this module.
+ */
 
 declare(strict_types=1);
 
@@ -35,7 +40,7 @@ use function array_key_exists;
  * - Magecomp Payment Fee
  * - Fooman Surcharge
  *
- * @noinspection PhpUnused Observers are instantiated by the event handler
+ * @noinspection PhpUnused Observers are instantiated by the event handler.
  */
 class AcumulusInvoiceCollectAfter implements ObserverInterface
 {
@@ -149,7 +154,7 @@ class AcumulusInvoiceCollectAfter implements ObserverInterface
                 $line->unitPrice = $paymentEx;
                 $line->metadataSet(Meta::UnitPriceInc, $paymentInc);
                 $line->vatRate = $paymentVatRate;
-                $line->metadataSet(Meta::VatRateSource, VatRateSource::Exact);
+                $line->metadataSet(Meta::VatRateSource, VatRateSource::Collector_Logic);
                 $line->metadataSet(Meta::VatAmount, $paymentVat);
                 $line->metadataAdd(Meta::FieldsCalculated, Meta::UnitPriceInc);
                 $line->metadataAdd(Meta::FieldsCalculated, Meta::VatAmount);

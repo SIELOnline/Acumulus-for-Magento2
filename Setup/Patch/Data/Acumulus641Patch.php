@@ -14,37 +14,25 @@ use Siel\AcumulusMa2\Helper\Data;
  * value. After that, upgrading config values will be done automatically in the
  * Config class itself.
  *
- * Patches, like this one, get executed on installation, so also on installation the
- * configVersion will be set.
+ * @noinspection PhpUnused  Patches, like this one, get executed on
+ *   installation, so also on installation the configVersion will be set.
  */
-class Acumulus641Patch implements DataPatchInterface
+readonly class Acumulus641Patch implements DataPatchInterface
 {
-    /**
-     * @param \Magento\Framework\Setup\ModuleDataSetupInterface $moduleDataSetup
-     */
-    public function __construct(private readonly ModuleDataSetupInterface $moduleDataSetup)
+    public function __construct(private ModuleDataSetupInterface $moduleDataSetup)
     {
     }
 
-    /**
-     * @inheritDoc
-     */
     public static function getDependencies(): array
     {
         return [];
     }
 
-    /**
-     * @inheritDoc
-     */
     public function getAliases(): array
     {
         return [];
     }
 
-    /**
-     * @inheritDoc
-     */
     public function apply(): static
     {
         $this->moduleDataSetup->getConnection()->startSetup();

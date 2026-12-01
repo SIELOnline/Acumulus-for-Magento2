@@ -18,11 +18,6 @@ trait HelperTrait
     private string $formType = '';
     private ?Form $acumulusForm = null;
 
-    /**
-     * @param \Siel\AcumulusMa2\Helper\Data $helper
-     *
-     * @return void
-     */
     public function setHelper(Data $helper): void
     {
         $this->helper = $helper;
@@ -30,8 +25,6 @@ trait HelperTrait
 
     /**
      * Returns the Acumulus container.
-     *
-     * @return \Siel\Acumulus\Helpers\Container
      */
     public function getAcumulusContainer(): Container
     {
@@ -40,8 +33,6 @@ trait HelperTrait
 
     /**
      * Returns an Acumulus form.
-     *
-     * @return \Siel\Acumulus\Helpers\Form
      */
     public function getAcumulusForm(): Form
     {
@@ -126,8 +117,6 @@ trait HelperTrait
 
     /**
      * Returns the form type for the current controller or form.
-     *
-     * @return string
      */
     public function getFormType(): string
     {

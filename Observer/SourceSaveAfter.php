@@ -14,16 +14,14 @@ use Throwable;
 /**
  * Siel Acumulus source (order, credit-memo, invoice) save after observer.
  *
- * @noinspection PhpUnused Observers are instantiated by the event handler
+ * @noinspection PhpUnused Observers are instantiated by the event handler.
  */
-class SourceSaveAfter implements ObserverInterface
+readonly class SourceSaveAfter implements ObserverInterface
 {
     /**
      * SalesOrderSaveAfter constructor.
-     *
-     * @param Data $helper
      */
-    public function __construct(private readonly Data $helper)
+    public function __construct(private Data $helper)
     {
     }
 

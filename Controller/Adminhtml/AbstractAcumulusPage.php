@@ -57,7 +57,7 @@ abstract class AbstractAcumulusPage extends AbstractAcumulus
         try {
             // Notice about rating our plugin.
             if ($this->getFormType() !== 'register') {
-                $value = $this->getAcumulusContainer()->getConfig()->getShowRatePluginMessage();
+                $value = $this->getAcumulusContainer()->getConfig()->get('showRatePluginMessage');
                 if (time() >= $value) {
                     $html = $this->layoutFactory
                         ->create()

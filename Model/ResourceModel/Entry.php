@@ -14,8 +14,6 @@ class Entry extends AbstractDb
     /**
      * Define main table
      *
-     * @return void
-     *
      * @noinspection MagicMethodsValidityInspection _construct is the Magento way to
      *   have your own constructor.
      */

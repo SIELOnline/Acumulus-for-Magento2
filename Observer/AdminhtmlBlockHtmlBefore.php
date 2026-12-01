@@ -15,11 +15,11 @@ use Siel\AcumulusMa2\Helper\Data;
  *
  * Thanks to https://magento.stackexchange.com/a/236547/38943.
  *
- * @noinspection PhpUnused Observers are instantiated by the event handler
+ * @noinspection PhpUnused Observers are instantiated by the event handler.
  */
-class AdminhtmlBlockHtmlBefore implements ObserverInterface
+readonly class AdminhtmlBlockHtmlBefore implements ObserverInterface
 {
-    public function __construct(private readonly Data $helper)
+    public function __construct(private Data $helper)
     {
     }
 
